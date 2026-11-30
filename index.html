@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akras Online — MMORPG Mobile per iOS</title>
+  <meta name="description" content="Akras Online è il nuovo MMORPG fantasy per iPhone e iPad. Scegli il tuo Regno, forgia il tuo equipaggiamento ed entra nella Closed Beta sul server Solyon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090b10;
+      --bg-card: #121622;
+      --bg-card-hover: #181e2e;
+      --gold: #e2b04a;
+      --gold-light: #f6d37c;
+      --text: #eef1f7;
+      --muted: #9aa4b8;
+      --border: rgba(226, 176, 74, 0.22);
+      --sylvan: #2ecc71;
+      --solaris: #e74c3c;
+      --discord: #5865F2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.04em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 11, 16, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 4.5rem 1.25rem 4rem;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(226, 176, 74, 0.16), transparent 65%);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(226, 176, 74, 0.12);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2ecc71;
+      box-shadow: 0 0 8px #2ecc71;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      background: linear-gradient(180deg, #ffffff 0%, #e2b04a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 2rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.95rem 1.6rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, #c68e28 100%);
+      color: #0b0d13;
+      box-shadow: 0 8px 24px rgba(226, 176, 74, 0.28);
+    }
+
+    .btn-discord {
+      background: var(--discord);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(88, 101, 242, 0.28);
+    }
+
+    .beta-note {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0.85rem 1.1rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .beta-note strong { color: var(--gold-light); }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 1.25rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      font-size: 0.96rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(226, 176, 74, 0.45);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .kingdom-sylvan { border-top: 3px solid var(--sylvan); }
+    .kingdom-solaris { border-top: 3px solid var(--solaris); }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+    }
+
+    .tag-sylvan { background: rgba(46, 204, 113, 0.15); color: #58d68d; }
+    .tag-solaris { background: rgba(231, 76, 60, 0.15); color: #ec7063; }
+    .tag-gold { background: rgba(226, 176, 74, 0.14); color: var(--gold-light); }
+
+    /* Media Placeholder */
+    .media-box {
+      border: 1px dashed rgba(226, 176, 74, 0.4);
+      border-radius: 16px;
+      padding: 2.25rem 1.25rem;
+      text-align: center;
+      background: rgba(18, 22, 34, 0.5);
+    }
+
+    .media-box p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0.5rem auto 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.25rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-links a:hover { color: var(--gold-light); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav">
+      <a href="#" class="brand">AKRAS ONLINE</a>
+      <div class="nav-links">
+        <a href="#regni">Regni</a>
+        <a href="#classi">Classi</a>
+        <a href="#features">Caratteristiche</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="badge">
+        <span class="dot"></span>
+        Closed Beta Aperta • Server Solyon (iOS)
+      </div>
+      <h1>Akras Online</h1>
+      <p>
+        Un MMORPG dark fantasy old-school creato per iPhone e iPad. Scegli la tua fazione, potenzia l'equipaggiamento alla Forgia, affronta i World Boss e conquista il campo di battaglia.
+      </p>
+
+      <div class="cta-group">
+        <a href="https://testflight.apple.com/join/Wb8wGCkN" target="_blank" rel="noopener" class="btn btn-primary">
+          📲 Scarica su TestFlight (iOS)
+        </a>
+        <a href="https://discord.gg/Use8AZUkh" target="_blank" rel="noopener" class="btn btn-discord">
+          💬 Entra su Discord
+        </a>
+      </div>
+
+      <div class="beta-note">
+        <strong>Info Closed Beta:</strong> Posti limitati su TestFlight. Il gioco è gratuito e durante la Beta <strong>non è pay-to-win</strong>: gli acquisti nell'Item Shop sono completamente gratuiti per testare gemme e oggetti senza spendere denaro reale.
+      </div>
+    </div>
+
+    <section id="regni">
+      <h2 class="section-title">Due Regni in Guerra</h2>
+      <p class="section-sub">Giura fedeltà alla tua fazione al momento della creazione dell'eroe e combatti per il dominio delle terre di Akras.</p>
+      <div class="grid-2">
+        <div class="card kingdom-sylvan">
+          <span class="tag tag-sylvan">Regno di Sylvan</span>
+          <h3>Custodi delle Antiche Foreste</h3>
+          <p>Un impero radicato nella disciplina, nella strategia e nella forza della natura selvaggia. Difendi i confini di Sylvan nelle incursioni PvP tra regni.</p>
+        </div>
+        <div class="card kingdom-solaris">
+          <span class="tag tag-solaris">Regno di Solaris</span>
+          <h3>Legione della Fiamma Eterna</h3>
+          <p>Guerrieri forgiati dal fuoco e dall'ambizione. Avanza nelle terre contese per imporre la supremazia di Solaris su ogni mappa del server.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="classi">
+      <h2 class="section-title">Le Quattro Classi</h2>
+      <p class="section-sub">Scegli il tuo stile di combattimento, sblocca abilità attive e personalizza il tuo personaggio.</p>
+      <div class="grid-4">
+        <div class="card">
+          <span class="tag tag-gold">Mischia • Difesa</span>
+          <h3>⚔️ Spadaccino</h3>
+          <p>Maestro delle armi pesanti e della prima linea, capace di reggere gli urti dei boss e guidare l'assalto.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-gold">Agilità • Critico</span>
+          <h3>🗡️ Ombra</h3>
+          <p>Assassino rapido e letale, specializzato in colpi fulminei, schivate e danni esplosivi sui bersagli isolati.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-gold">Ibrido • Magia Oscura</span>
+          <h3>🌑 Lama Oscura</h3>
+          <p>Combattente arcano che unisce colpi di spada e maledizioni per indebolire e annientare i nemici.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-gold">Incantesimi • Supporto</span>
+          <h3>🔮 Mistico</h3>
+          <p>Evocatore di energie elementali e poteri spirituali, indispensabile negli scontri di gruppo e nei raid.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">Il Mondo di Gioco</h2>
+      <p class="section-sub">Tutto il cuore dei classici MMORPG portato su mobile con controlli intuitivi.</p>
+      <div class="grid-4">
+        <div class="card">
+          <h3>⚒️ Sistema Forgia</h3>
+          <p>Migliora armi e armature, incastona pietre spirituali e crea equipaggiamenti sempre più potenti.</p>
+        </div>
+        <div class="card">
+          <h3>🐉 World Boss & Dungeon</h3>
+          <p>Affronta creature leggendarie insieme ad altri giocatori per ottenere bottini rari e materiali unici.</p>
+        </div>
+        <div class="card">
+          <h3>🏆 Arena & PvP</h3>
+          <p>Sfida i guerrieri del regno rivale in duelli e battaglie aperte per scalare le classifiche del server.</p>
+        </div>
+        <div class="card">
+          <h3>🤝 Gilde & Commercio</h3>
+          <p>Fonda la tua gilda, scambia oggetti con la community e organizza spedizioni su Discord.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="community">
+      <div class="media-box">
+        <span class="tag tag-gold">Anteprime & Guide</span>
+        <h3>Guarda il Gameplay e Unisciti ai Tester</h3>
+        <p>
+          Nel nostro server Discord ufficiale trovi gli screenshot del gameplay, la guida completa ai sistemi di gioco e il canale diretto per segnalare bug o proporre nuove idee.
+        </p>
+        <div class="cta-group" style="margin-bottom: 0;">
+          <a href="https://discord.gg/Use8AZUkh" target="_blank" rel="noopener" class="btn btn-discord">
+            💬 Vai al Server Discord
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://testflight.apple.com/join/Wb8wGCkN" target="_blank" rel="noopener">TestFlight Beta</a>
+      <a href="https://discord.gg/Use8AZUkh" target="_blank" rel="noopener">Discord</a>
+      <a href="privacy.html">Informativa sulla Privacy</a>
+      <a href="mailto:sxproject@gmail.com">Contatti</a>
+    </div>
+    <p>© 2026 Akras Online. Tutti i diritti riservati.</p>
+  </footer>
+
+</body>
+</html>
